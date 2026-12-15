@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-saisei
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.saiseidebtreliefregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-saisei")
+  (:iri-base "https://itonami.cloud/ns/saisei-debt-relief-registry#")
+
+  (class :saisei-debt-relief-registry/Jurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/jurisdictionCode :saisei-debt-relief-registry/jurisdictionName :saisei-debt-relief-registry/insolvencyFramework :saisei-debt-relief-registry/dischargeTimelineMonths :saisei-debt-relief-registry/isActive :saisei-debt-relief-registry/lastSyncedAt])
+    (:invariant "Every FilingProcedure must be linked to exactly one active Jurisdiction; a procedure cannot exist without a jurisdictional anchor.")
+    (:meaning "Defines the legal boundary and governing framework for each jurisdiction in the registry."))
+
+  (class :saisei-debt-relief-registry/FilingProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/procedureCode :saisei-debt-relief-registry/procedureName :saisei-debt-relief-registry/procedureDescription :saisei-debt-relief-registry/filingFeeAmount :saisei-debt-relief-registry/estimatedDurationDays :saisei-debt-relief-registry/requiresPreFilingStep])
+    (:invariant "EligibilitySignal.disclosureLevel must never be set to a value implying adjudication; isBlocking=true signals a hard prerequisite, not a den")
+    (:meaning "Ensures eligibility signals are disclosed as informational signals only, never as determinations of eligibility."))
+
+  (class :saisei-debt-relief-registry/EligibilitySignal
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/signalCode :saisei-debt-relief-registry/signalDescription :saisei-debt-relief-registry/signalCategory :saisei-debt-relief-registry/thresholdValue :saisei-debt-relief-registry/isBlocking :saisei-debt-relief-registry/disclosureLevel])
+    (:invariant "If a PreFilingStep.isBlocking is true, the MemberFilingPlan cannot transition to 'completed' until all blocking steps are accounted for.")
+    (:meaning "Models mandatory pre-filing steps (e.g., außergerichtlicher Einigungsversuch) that cannot be skipped."))
+
+  (class :saisei-debt-relief-registry/RequiredDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/documentCode :saisei-debt-relief-registry/documentName :saisei-debt-relief-registry/documentDescription :saisei-debt-relief-registry/requiredFormat :saisei-debt-relief-registry/isPreFilingRequired :saisei-debt-relief-registry/languageCode])
+    (:invariant "MemberFilingPlan tracks member progress only; no property or link may imply that the registry prepares, drafts, or submits documents on beha")
+    (:meaning "Enforces that filing plans are self-assembled by the member — no proxy filing or document preparation is represented."))
+
+  (class :saisei-debt-relief-registry/PreFilingStep
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/stepCode :saisei-debt-relief-registry/stepName :saisei-debt-relief-registry/stepDescription :saisei-debt-relief-registry/estimatedDurationDays :saisei-debt-relief-registry/isBlocking :saisei-debt-relief-registry/legalBasisReference])
+    (:invariant "FilingProcedure.dischargeTimelineMonths and estimatedDurationDays are disclosed ranges from published rules; no action may compute or projec")
+    (:meaning "Guarantees that discharge timelines are disclosed as statutory rules with references, never as computed court dates."))
+
+  (class :saisei-debt-relief-registry/MemberFilingPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:saisei-debt-relief-registry/DomainGovernedArtifact])
+    (:primary-key :saisei-debt-relief-registry/entityId)
+    (:required [:saisei-debt-relief-registry/entityId :saisei-debt-relief-registry/planStatus :saisei-debt-relief-registry/targetProcedureCode :saisei-debt-relief-registry/targetJurisdictionCode :saisei-debt-relief-registry/stepsCompletedCount :saisei-debt-relief-registry/documentsObtainedCount :saisei-debt-relief-registry/lastUpdatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A member's self-assembled filing plan for a specific jurisdiction and procedure, tracking progress through required steps and documents."))
+
+  (relation :saisei-debt-relief-registry/jurisdictionProcedures
+    (:from :saisei-debt-relief-registry/Jurisdiction)
+    (:to :saisei-debt-relief-registry/FilingProcedure)
+    (:foreign-key :saisei-debt-relief-registry/entityId))
+
+  (relation :saisei-debt-relief-registry/procedureEligibilitySignals
+    (:from :saisei-debt-relief-registry/FilingProcedure)
+    (:to :saisei-debt-relief-registry/EligibilitySignal)
+    (:foreign-key :saisei-debt-relief-registry/entityId))
+
+  (relation :saisei-debt-relief-registry/procedureRequiredDocuments
+    (:from :saisei-debt-relief-registry/FilingProcedure)
+    (:to :saisei-debt-relief-registry/RequiredDocument)
+    (:foreign-key :saisei-debt-relief-registry/entityId))
+
+  (relation :saisei-debt-relief-registry/procedurePreFilingSteps
+    (:from :saisei-debt-relief-registry/FilingProcedure)
+    (:to :saisei-debt-relief-registry/PreFilingStep)
+    (:foreign-key :saisei-debt-relief-registry/entityId))
+
+  (relation :saisei-debt-relief-registry/memberPlanTargetsProcedure
+    (:from :saisei-debt-relief-registry/MemberFilingPlan)
+    (:to :saisei-debt-relief-registry/FilingProcedure)
+    (:foreign-key :saisei-debt-relief-registry/entityId))
+
+  (action :saisei-debt-relief-registry/register-jurisdiction
+    (:target :saisei-debt-relief-registry/Jurisdiction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters."))
+
+  (action :saisei-debt-relief-registry/define-filing-procedure
+    (:target :saisei-debt-relief-registry/FilingProcedure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements."))
+
+  (action :saisei-debt-relief-registry/disclose-eligibility-signal
+    (:target :saisei-debt-relief-registry/EligibilitySignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination."))
+
+  (action :saisei-debt-relief-registry/catalog-required-document
+    (:target :saisei-debt-relief-registry/RequiredDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or update a required document entry for a filing procedure, specifying format, language, and pre-filing necessity."))
+
+  (action :saisei-debt-relief-registry/initiate-member-filing-plan
+    (:target :saisei-debt-relief-registry/MemberFilingPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new self-assembled filing plan for a member targeting a specific jurisdiction and procedure."))
+
+  (action :saisei-debt-relief-registry/update-filing-plan-progress
+    (:target :saisei-debt-relief-registry/MemberFilingPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the progress counters and status of an existing member filing plan as steps and documents are completed."))
+
+)
