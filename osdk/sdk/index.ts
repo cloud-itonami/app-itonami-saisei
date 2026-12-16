@@ -14,8 +14,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   EligibilitySignal,
   FilingProcedure,
+  RepositoryAnchor,
   Jurisdiction,
   MemberFilingPlan,
+  SekaiShushuDomain,
   PreFilingStep,
   RequiredDocument,
 } from './ontology/objects.js';

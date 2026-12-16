@@ -2,10 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Jurisdiction } from './Jurisdiction.js';
-import type { EligibilitySignal } from './EligibilitySignal.js';
 import type { RequiredDocument } from './RequiredDocument.js';
-import type { PreFilingStep } from './PreFilingStep.js';
 import type { MemberFilingPlan } from './MemberFilingPlan.js';
+import type { PreFilingStep } from './PreFilingStep.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,29 +20,34 @@ import type {
 
 export namespace FilingProcedure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedDurationDays'
     | 'executionMode'
-    | 'filingFeeAmount'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'procedureCode'
     | 'procedureDescription'
     | 'procedureName'
-    | 'requiresPreFilingStep'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly eligibilitySignals: EligibilitySignal.ObjectSet;
-    readonly filingPlans: $SingleLinkAccessor<MemberFilingPlan>;
-    readonly jurisdiction: $SingleLinkAccessor<Jurisdiction>;
+    readonly jurisdictions: $SingleLinkAccessor<Jurisdiction>;
+    readonly memberPlans: $SingleLinkAccessor<MemberFilingPlan>;
     readonly preFilingSteps: PreFilingStep.ObjectSet;
     readonly requiredDocuments: RequiredDocument.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,27 +69,21 @@ export namespace FilingProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationDays'
-     */
-    readonly estimatedDurationDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FilingFeeAmount'
-     */
-    readonly filingFeeAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +105,9 @@ export namespace FilingProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresPreFilingStep'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresPreFilingStep: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +150,7 @@ export interface FilingProcedure extends $ObjectTypeDefinition {
     strictProps: FilingProcedure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FilingProcedure';
-    description: 'A specific insolvency filing procedure within a jurisdiction, such as personal bankruptcy, personal rehabilitation, or consumer insolvency.';
+    description: 'A formal insolvency filing procedure (e.g., bankruptcy, personal rehabilitation) defined within a jurisdiction.';
     displayName: 'Filing Procedure';
     icon: {
       type: 'blueprint';
@@ -161,15 +159,14 @@ export interface FilingProcedure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      eligibilitySignals: $ObjectMetadata.Link<EligibilitySignal, true>;
-      filingPlans: $ObjectMetadata.Link<MemberFilingPlan, false>;
-      jurisdiction: $ObjectMetadata.Link<Jurisdiction, false>;
+      jurisdictions: $ObjectMetadata.Link<Jurisdiction, false>;
+      memberPlans: $ObjectMetadata.Link<MemberFilingPlan, false>;
       preFilingSteps: $ObjectMetadata.Link<PreFilingStep, true>;
       requiredDocuments: $ObjectMetadata.Link<RequiredDocument, true>;
     };
@@ -177,6 +174,12 @@ export interface FilingProcedure extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,27 +201,21 @@ export interface FilingProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationDays'
-       */
-      estimatedDurationDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FilingFeeAmount'
-       */
-      filingFeeAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +237,9 @@ export interface FilingProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresPreFilingStep'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresPreFilingStep: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

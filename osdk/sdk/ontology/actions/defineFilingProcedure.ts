@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace defineFilingProcedure {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,28 +35,22 @@ export namespace defineFilingProcedure {
       nullable: false;
       type: 'string';
     };
-    estimatedDurationDays: {
-      displayName: 'EstimatedDurationDays';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    filingFeeAmount: {
-      displayName: 'FilingFeeAmount';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     procedureCode: {
@@ -71,11 +71,11 @@ export namespace defineFilingProcedure {
       nullable: false;
       type: 'string';
     };
-    requiresPreFilingStep: {
-      displayName: 'RequiresPreFilingStep';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,22 +92,22 @@ export namespace defineFilingProcedure {
   };
 
   /**
-   * Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.
+   * Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedDurationDays?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filingFeeAmount?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly procedureCode: ActionParam.PrimitiveType<'string'>;
 
@@ -115,7 +115,7 @@ export namespace defineFilingProcedure {
 
     readonly procedureName: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresPreFilingStep?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace defineFilingProcedure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.
+     * Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: defineFilingProcedure.Params,
@@ -140,30 +140,30 @@ export namespace defineFilingProcedure {
 }
 
 /**
- * Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.
+ * Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationDays]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [filingFeeAmount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} procedureCode
  * @param {ActionParam.PrimitiveType<"string">} procedureDescription
  * @param {ActionParam.PrimitiveType<"string">} procedureName
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresPreFilingStep]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface defineFilingProcedure extends ActionDefinition<defineFilingProcedure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'defineFilingProcedure';
-    description: 'Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.';
+    description: 'Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.';
     displayName: 'Define Filing Procedure';
     modifiedEntities: {
       FilingProcedure: {

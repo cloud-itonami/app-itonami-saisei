@@ -2,7 +2,7 @@
   "actionTypes": {
     "catalog-required-document": {
       "apiName": "catalog-required-document",
-      "description": "Add or update a required document entry for a filing procedure, specifying format, language, and pre-filing necessity.",
+      "description": "Catalogs a mandatory or optional document required for a filing procedure.",
       "displayName": "Catalog Required Document",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,30 +145,30 @@
             }
           }
         },
-        "isPreFilingRequired": {
+        "isMandatory": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPreFilingRequired",
+          "displayName": "IsMandatory",
           "required": false,
           "typeClasses": []
         },
-        "languageCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LanguageCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requiredFormat": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequiredFormat",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "define-filing-procedure": {
       "apiName": "define-filing-procedure",
-      "description": "Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.",
+      "description": "Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.",
       "displayName": "Define Filing Procedure",
       "operations": [
         {
@@ -187,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -212,15 +239,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "estimatedDurationDays": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EstimatedDurationDays",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -249,15 +267,6 @@
               }
             }
           }
-        },
-        "filingFeeAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FilingFeeAmount",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -293,6 +302,15 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
         },
         "procedureCode": {
           "dataType": {
@@ -321,12 +339,12 @@
           "required": true,
           "typeClasses": []
         },
-        "requiresPreFilingStep": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequiresPreFilingStep",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +372,7 @@
     },
     "disclose-eligibility-signal": {
       "apiName": "disclose-eligibility-signal",
-      "description": "Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.",
+      "description": "Discloses an eligibility signal to a member without making a determination of eligibility.",
       "displayName": "Disclose Eligibility Signal",
       "operations": [
         {
@@ -363,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,12 +399,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disclosureLevel": {
+        "disclosedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DisclosureLevel",
+          "displayName": "DisclosedAt",
           "required": false,
           "typeClasses": []
         },
@@ -461,49 +488,49 @@
             }
           }
         },
-        "isBlocking": {
+        "isDisclosed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBlocking",
+          "displayName": "IsDisclosed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "signalCategory": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalDescription",
-          "required": true,
-          "typeClasses": []
-        },
-        "thresholdValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ThresholdValue",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "signalType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalType",
+          "required": true,
+          "typeClasses": []
+        },
+        "signalValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalValue",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +557,7 @@
     },
     "initiate-member-filing-plan": {
       "apiName": "initiate-member-filing-plan",
-      "description": "Create a new self-assembled filing plan for a member targeting a specific jurisdiction and procedure.",
+      "description": "Initiates a member's personal self-filing plan for a debt-relief petition, linking to the chosen procedure.",
       "displayName": "Initiate Member Filing Plan",
       "operations": [
         {
@@ -539,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -546,15 +582,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "documentsObtainedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DocumentsObtainedCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -637,12 +664,30 @@
             }
           }
         },
-        "lastUpdatedAt": {
+        "initiatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdatedAt",
+          "displayName": "InitiatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -655,31 +700,22 @@
           "required": true,
           "typeClasses": []
         },
-        "stepsCompletedCount": {
+        "progressPercent": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "StepsCompletedCount",
+          "displayName": "ProgressPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "targetJurisdictionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetJurisdictionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetProcedureCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetProcedureCode",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +742,7 @@
     },
     "register-jurisdiction": {
       "apiName": "register-jurisdiction",
-      "description": "Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.",
+      "description": "Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.",
       "displayName": "Register Jurisdiction",
       "operations": [
         {
@@ -715,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -778,6 +823,15 @@
             }
           }
         },
+        "filingFeeAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FilingFeeAmount",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -813,24 +867,6 @@
             }
           }
         },
-        "insolvencyFramework": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InsolvencyFramework",
-          "required": true,
-          "typeClasses": []
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "jurisdictionCode": {
           "dataType": {
             "type": "string"
@@ -849,12 +885,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastSyncedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -882,7 +936,7 @@
     },
     "update-filing-plan-progress": {
       "apiName": "update-filing-plan-progress",
-      "description": "Update the progress counters and status of an existing member filing plan as steps and documents are completed.",
+      "description": "Updates the progress percentage and status of a member's filing plan as they complete pre-filing steps.",
       "displayName": "Update Filing Plan Progress",
       "operations": [
         {
@@ -891,6 +945,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -898,15 +961,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "documentsObtainedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DocumentsObtainedCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -989,12 +1043,30 @@
             }
           }
         },
-        "lastUpdatedAt": {
+        "initiatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdatedAt",
+          "displayName": "InitiatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -1007,31 +1079,22 @@
           "required": true,
           "typeClasses": []
         },
-        "stepsCompletedCount": {
+        "progressPercent": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "StepsCompletedCount",
+          "displayName": "ProgressPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "targetJurisdictionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetJurisdictionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetProcedureCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetProcedureCode",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1059,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-saisei under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EligibilitySignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,12 +1233,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "procedure",
+          "apiName": "jurisdictions",
           "cardinality": "ONE",
-          "displayName": "procedure",
+          "displayName": "jurisdictions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FilingProcedure.procedure-eligibility-signals.EligibilitySignal",
-          "objectTypeApiName": "FilingProcedure",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-eligibility-signal.EligibilitySignal",
+          "objectTypeApiName": "Jurisdiction",
           "status": "ACTIVE"
         }
       ],
@@ -1191,7 +1246,7 @@
         "aliases": [],
         "apiName": "EligibilitySignal",
         "datasources": [],
-        "description": "A disclosed eligibility signal indicating whether a member may be eligible for a specific filing procedure — never a determination of eligibility.",
+        "description": "A disclosed eligibility signal indicating whether a member may be subject to a particular insolvency procedure — never a determination.",
         "displayName": "Eligibility Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1201,6 +1256,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EligibilitySignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1213,12 +1280,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disclosureLevel": {
+          "disclosedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DisclosureLevel",
-            "rid": "ri.EligibilitySignal.disclosureLevel",
+            "displayName": "DisclosedAt",
+            "rid": "ri.EligibilitySignal.disclosedAt",
             "status": {
               "type": "active"
             },
@@ -1273,60 +1340,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isDisclosed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.EligibilitySignal.isBlocking",
+            "displayName": "IsDisclosed",
+            "rid": "ri.EligibilitySignal.isDisclosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalCategory",
-            "rid": "ri.EligibilitySignal.signalCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EligibilitySignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalCode",
-            "rid": "ri.EligibilitySignal.signalCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EligibilitySignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalDescription": {
+          "signalType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalDescription",
-            "rid": "ri.EligibilitySignal.signalDescription",
+            "displayName": "SignalType",
+            "rid": "ri.EligibilitySignal.signalType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "thresholdValue": {
+          "signalValue": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ThresholdValue",
-            "rid": "ri.EligibilitySignal.thresholdValue",
+            "displayName": "SignalValue",
+            "rid": "ri.EligibilitySignal.signalValue",
             "status": {
               "type": "active"
             },
@@ -1367,7 +1434,7 @@
     "FilingProcedure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1376,45 +1443,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "jurisdiction",
+          "apiName": "jurisdictions",
           "cardinality": "ONE",
-          "displayName": "jurisdiction",
+          "displayName": "jurisdictions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Jurisdiction.jurisdiction-procedures.FilingProcedure",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-has-procedure.FilingProcedure",
           "objectTypeApiName": "Jurisdiction",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "eligibilitySignals",
-          "cardinality": "MANY",
-          "displayName": "eligibilitySignals",
-          "linkTypeRid": "ri.FilingProcedure.procedure-eligibility-signals.EligibilitySignal",
-          "objectTypeApiName": "EligibilitySignal",
           "status": "ACTIVE"
         },
         {
           "apiName": "requiredDocuments",
           "cardinality": "MANY",
           "displayName": "requiredDocuments",
-          "linkTypeRid": "ri.FilingProcedure.procedure-required-documents.RequiredDocument",
+          "linkTypeRid": "ri.FilingProcedure.procedure-requires-document.RequiredDocument",
           "objectTypeApiName": "RequiredDocument",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "memberPlans",
+          "cardinality": "ONE",
+          "displayName": "memberPlans",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MemberFilingPlan.member-plan-uses-procedure.FilingProcedure",
+          "objectTypeApiName": "MemberFilingPlan",
           "status": "ACTIVE"
         },
         {
           "apiName": "preFilingSteps",
           "cardinality": "MANY",
           "displayName": "preFilingSteps",
-          "linkTypeRid": "ri.FilingProcedure.procedure-pre-filing-steps.PreFilingStep",
+          "linkTypeRid": "ri.FilingProcedure.procedure-has-pre-filing-step.PreFilingStep",
           "objectTypeApiName": "PreFilingStep",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "filingPlans",
-          "cardinality": "ONE",
-          "displayName": "filingPlans",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberFilingPlan.member-plan-targets-procedure.FilingProcedure",
-          "objectTypeApiName": "MemberFilingPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1422,7 +1481,7 @@
         "aliases": [],
         "apiName": "FilingProcedure",
         "datasources": [],
-        "description": "A specific insolvency filing procedure within a jurisdiction, such as personal bankruptcy, personal rehabilitation, or consumer insolvency.",
+        "description": "A formal insolvency filing procedure (e.g., bankruptcy, personal rehabilitation) defined within a jurisdiction.",
         "displayName": "Filing Procedure",
         "icon": {
           "color": "#2D72D2",
@@ -1432,6 +1491,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FilingProcedure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1468,18 +1539,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDurationDays": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EstimatedDurationDays",
-            "rid": "ri.FilingProcedure.estimatedDurationDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1492,24 +1551,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filingFeeAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FilingFeeAmount",
-            "rid": "ri.FilingProcedure.filingFeeAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.FilingProcedure.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FilingProcedure.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1552,12 +1611,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresPreFilingStep": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresPreFilingStep",
-            "rid": "ri.FilingProcedure.requiresPreFilingStep",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FilingProcedure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1598,7 +1657,7 @@
     "Jurisdiction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1610,8 +1669,34 @@
           "apiName": "procedures",
           "cardinality": "MANY",
           "displayName": "procedures",
-          "linkTypeRid": "ri.Jurisdiction.jurisdiction-procedures.FilingProcedure",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-has-procedure.FilingProcedure",
           "objectTypeApiName": "FilingProcedure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "eligibilitySignals",
+          "cardinality": "MANY",
+          "displayName": "eligibilitySignals",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-eligibility-signal.EligibilitySignal",
+          "objectTypeApiName": "EligibilitySignal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.saisei-debt-relief-registry-to-repository-anchor.Jurisdiction",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.saisei-debt-relief-registry-to-canonical-parent.Jurisdiction",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1619,7 +1704,7 @@
         "aliases": [],
         "apiName": "Jurisdiction",
         "datasources": [],
-        "description": "A legal jurisdiction (Japan, US, UK, Germany) with its own insolvency framework, filing rules, and discharge timelines.",
+        "description": "A legal jurisdiction (Japan, US, UK, Germany) with its own insolvency filing rules, fees, and discharge timelines.",
         "displayName": "Jurisdiction",
         "icon": {
           "color": "#2D72D2",
@@ -1629,6 +1714,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Jurisdiction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1689,36 +1786,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "filingFeeAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FilingFeeAmount",
+            "rid": "ri.Jurisdiction.filingFeeAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.Jurisdiction.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "insolvencyFramework": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InsolvencyFramework",
-            "rid": "ri.Jurisdiction.insolvencyFramework",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.Jurisdiction.isActive",
             "status": {
               "type": "active"
             },
@@ -1749,12 +1834,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Jurisdiction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.Jurisdiction.lastSyncedAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.Jurisdiction.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Jurisdiction.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1795,7 +1904,7 @@
     "MemberFilingPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1804,10 +1913,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetProcedures",
+          "apiName": "procedures",
           "cardinality": "MANY",
-          "displayName": "targetProcedures",
-          "linkTypeRid": "ri.MemberFilingPlan.member-plan-targets-procedure.FilingProcedure",
+          "displayName": "procedures",
+          "linkTypeRid": "ri.MemberFilingPlan.member-plan-uses-procedure.FilingProcedure",
           "objectTypeApiName": "FilingProcedure",
           "status": "ACTIVE"
         }
@@ -1816,7 +1925,7 @@
         "aliases": [],
         "apiName": "MemberFilingPlan",
         "datasources": [],
-        "description": "A member's self-assembled filing plan for a specific jurisdiction and procedure, tracking progress through required steps and documents.",
+        "description": "A member's personal plan for self-filing a debt-relief petition, tracking progress through pre-filing steps.",
         "displayName": "Member Filing Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1826,24 +1935,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MemberFilingPlan.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemberFilingPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentsObtainedCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DocumentsObtainedCount",
-            "rid": "ri.MemberFilingPlan.documentsObtainedCount",
+            "displayName": "CreatedAt",
+            "rid": "ri.MemberFilingPlan.createdAt",
             "status": {
               "type": "active"
             },
@@ -1898,12 +2007,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdatedAt": {
+          "initiatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdatedAt",
-            "rid": "ri.MemberFilingPlan.lastUpdatedAt",
+            "displayName": "InitiatedAt",
+            "rid": "ri.MemberFilingPlan.initiatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.MemberFilingPlan.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemberFilingPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1922,36 +2055,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stepsCompletedCount": {
+          "progressPercent": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "StepsCompletedCount",
-            "rid": "ri.MemberFilingPlan.stepsCompletedCount",
+            "displayName": "ProgressPercent",
+            "rid": "ri.MemberFilingPlan.progressPercent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetJurisdictionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetJurisdictionCode",
-            "rid": "ri.MemberFilingPlan.targetJurisdictionCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetProcedureCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetProcedureCode",
-            "rid": "ri.MemberFilingPlan.targetProcedureCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemberFilingPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1992,7 +2113,7 @@
     "PreFilingStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2001,11 +2122,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "procedure",
+          "apiName": "procedures",
           "cardinality": "ONE",
-          "displayName": "procedure",
+          "displayName": "procedures",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FilingProcedure.procedure-pre-filing-steps.PreFilingStep",
+          "linkTypeRid": "ri.FilingProcedure.procedure-has-pre-filing-step.PreFilingStep",
           "objectTypeApiName": "FilingProcedure",
           "status": "ACTIVE"
         }
@@ -2014,7 +2135,7 @@
         "aliases": [],
         "apiName": "PreFilingStep",
         "datasources": [],
-        "description": "A mandatory pre-filing step that must be completed before a filing procedure can be initiated, such as an außergerichtlicher Einigungsversuch.",
+        "description": "A mandatory pre-filing step that a member must complete before submitting a filing procedure.",
         "displayName": "Pre-Filing Step",
         "icon": {
           "color": "#2D72D2",
@@ -2024,6 +2145,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PreFilingStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.PreFilingStep.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2060,18 +2205,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDurationDays": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EstimatedDurationDays",
-            "rid": "ri.PreFilingStep.estimatedDurationDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2096,24 +2229,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.PreFilingStep.isBlocking",
+            "displayName": "IsCompleted",
+            "rid": "ri.PreFilingStep.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "legalBasisReference": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LegalBasisReference",
-            "rid": "ri.PreFilingStep.legalBasisReference",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PreFilingStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PreFilingStep.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2190,7 +2335,7 @@
     "RequiredDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2199,11 +2344,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "procedure",
+          "apiName": "procedures",
           "cardinality": "ONE",
-          "displayName": "procedure",
+          "displayName": "procedures",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FilingProcedure.procedure-required-documents.RequiredDocument",
+          "linkTypeRid": "ri.FilingProcedure.procedure-requires-document.RequiredDocument",
           "objectTypeApiName": "FilingProcedure",
           "status": "ACTIVE"
         }
@@ -2212,7 +2357,7 @@
         "aliases": [],
         "apiName": "RequiredDocument",
         "datasources": [],
-        "description": "A document required for a filing procedure, including its format, language, and whether it is a pre-filing prerequisite.",
+        "description": "A document required as part of a filing procedure, cataloged per jurisdiction.",
         "displayName": "Required Document",
         "icon": {
           "color": "#2D72D2",
@@ -2222,6 +2367,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RequiredDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogedAt",
+            "rid": "ri.RequiredDocument.catalogedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2318,36 +2487,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPreFilingRequired": {
+          "isMandatory": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPreFilingRequired",
-            "rid": "ri.RequiredDocument.isPreFilingRequired",
+            "displayName": "IsMandatory",
+            "rid": "ri.RequiredDocument.isMandatory",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "languageCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LanguageCode",
-            "rid": "ri.RequiredDocument.languageCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RequiredDocument.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredFormat": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequiredFormat",
-            "rid": "ri.RequiredDocument.requiredFormat",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RequiredDocument.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2384,54 +2553,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "saiseiDebtReliefRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "saiseiDebtReliefRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.saisei-debt-relief-registry-to-repository-anchor.Jurisdiction",
+          "objectTypeApiName": "Jurisdiction",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "saiseiDebtReliefRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "saiseiDebtReliefRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.saisei-debt-relief-registry-to-canonical-parent.Jurisdiction",
+          "objectTypeApiName": "Jurisdiction",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSaisei",
-    "description": "A jurisdiction-keyed registry of eligibility signals, mandatory pre-filing steps, required documents, fees, and discharge-timeline rules for a member's own formal insolvency petition across four juris",
+    "description": "A jurisdiction-keyed registry of eligibility signals, mandatory pre-filing steps, required documents, and filing plans for a member's own formal insolvency petition across four jurisdictions.",
     "displayName": "Saisei Debt-Relief Filing Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-saisei-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

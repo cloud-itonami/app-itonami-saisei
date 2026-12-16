@@ -17,14 +17,16 @@ import type {
 
 export namespace PreFilingStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedDurationDays'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'legalBasisReference'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepCode'
     | 'stepDescription'
     | 'stepName'
@@ -32,10 +34,22 @@ export namespace PreFilingStep {
     | 'validationDigest';
 
   export interface Links {
-    readonly procedure: $SingleLinkAccessor<FilingProcedure>;
+    readonly procedures: $SingleLinkAccessor<FilingProcedure>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +71,6 @@ export namespace PreFilingStep {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationDays'
-     */
-    readonly estimatedDurationDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +83,21 @@ export namespace PreFilingStep {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsCompleted'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalBasisReference'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalBasisReference: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface PreFilingStep extends $ObjectTypeDefinition {
     strictProps: PreFilingStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PreFilingStep';
-    description: 'A mandatory pre-filing step that must be completed before a filing procedure can be initiated, such as an außergerichtlicher Einigungsversuch.';
+    description: 'A mandatory pre-filing step that a member must complete before submitting a filing procedure.';
     displayName: 'Pre-Filing Step';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface PreFilingStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procedure: $ObjectMetadata.Link<FilingProcedure, false>;
+      procedures: $ObjectMetadata.Link<FilingProcedure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +212,6 @@ export interface PreFilingStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationDays'
-       */
-      estimatedDurationDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,15 +224,21 @@ export interface PreFilingStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsCompleted'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalBasisReference'
+       *   display name: 'OntologyVerificationState'
        */
-      legalBasisReference: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

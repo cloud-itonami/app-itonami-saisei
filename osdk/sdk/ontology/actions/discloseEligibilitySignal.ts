@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace discloseEligibilitySignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    disclosureLevel: {
-      displayName: 'DisclosureLevel';
+    disclosedAt: {
+      displayName: 'DisclosedAt';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,35 +53,35 @@ export namespace discloseEligibilitySignal {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    isDisclosed: {
+      displayName: 'IsDisclosed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    signalCategory: {
-      displayName: 'SignalCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    signalCode: {
-      displayName: 'SignalCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    signalDescription: {
-      displayName: 'SignalDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    thresholdValue: {
-      displayName: 'ThresholdValue';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalType: {
+      displayName: 'SignalType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    signalValue: {
+      displayName: 'SignalValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +98,14 @@ export namespace discloseEligibilitySignal {
   };
 
   /**
-   * Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.
+   * Discloses an eligibility signal to a member without making a determination of eligibility.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disclosureLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly disclosedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace discloseEligibilitySignal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDisclosed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly signalCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalDescription: ActionParam.PrimitiveType<'string'>;
+    readonly signalType: ActionParam.PrimitiveType<'string'>;
 
-    readonly thresholdValue?: ActionParam.PrimitiveType<'double'> | null;
+    readonly signalValue: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace discloseEligibilitySignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.
+     * Discloses an eligibility signal to a member without making a determination of eligibility.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: discloseEligibilitySignal.Params,
@@ -140,30 +148,31 @@ export namespace discloseEligibilitySignal {
 }
 
 /**
- * Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.
+ * Discloses an eligibility signal to a member without making a determination of eligibility.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [disclosureLevel]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [disclosedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
- * @param {ActionParam.PrimitiveType<"string">} signalCategory
- * @param {ActionParam.PrimitiveType<"string">} signalCode
- * @param {ActionParam.PrimitiveType<"string">} signalDescription
- * @param {ActionParam.PrimitiveType<"double">} [thresholdValue]
+ * @param {ActionParam.PrimitiveType<"boolean">} isDisclosed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signalType
+ * @param {ActionParam.PrimitiveType<"string">} signalValue
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface discloseEligibilitySignal extends ActionDefinition<discloseEligibilitySignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'discloseEligibilitySignal';
-    description: 'Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.';
+    description: 'Discloses an eligibility signal to a member without making a determination of eligibility.';
     displayName: 'Disclose Eligibility Signal';
     modifiedEntities: {
       EligibilitySignal: {
