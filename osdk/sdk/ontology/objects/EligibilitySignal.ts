@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FilingProcedure } from './FilingProcedure.js';
+import type { Jurisdiction } from './Jurisdiction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,32 @@ import type {
 
 export namespace EligibilitySignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosureLevel'
+    | 'disclosedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'signalCategory'
-    | 'signalCode'
-    | 'signalDescription'
-    | 'thresholdValue'
+    | 'isDisclosed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signalType'
+    | 'signalValue'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procedure: $SingleLinkAccessor<FilingProcedure>;
+    readonly jurisdictions: $SingleLinkAccessor<Jurisdiction>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +52,9 @@ export namespace EligibilitySignal {
     /**
      *   property status: active
      *
-     *   display name: 'DisclosureLevel'
+     *   display name: 'DisclosedAt'
      */
-    readonly disclosureLevel: $PropType['string'] | undefined;
+    readonly disclosedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace EligibilitySignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsDisclosed'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isDisclosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signalCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalDescription'
+     *   display name: 'SignalType'
      */
-    readonly signalDescription: $PropType['string'] | undefined;
+    readonly signalType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdValue'
+     *   display name: 'SignalValue'
      */
-    readonly thresholdValue: $PropType['double'] | undefined;
+    readonly signalValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface EligibilitySignal extends $ObjectTypeDefinition {
     strictProps: EligibilitySignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EligibilitySignal';
-    description: 'A disclosed eligibility signal indicating whether a member may be eligible for a specific filing procedure — never a determination of eligibility.';
+    description: 'A disclosed eligibility signal indicating whether a member may be subject to a particular insolvency procedure — never a determination.';
     displayName: 'Eligibility Signal';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,24 @@ export interface EligibilitySignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procedure: $ObjectMetadata.Link<FilingProcedure, false>;
+      jurisdictions: $ObjectMetadata.Link<Jurisdiction, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +187,9 @@ export interface EligibilitySignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclosureLevel'
+       *   display name: 'DisclosedAt'
        */
-      disclosureLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      disclosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface EligibilitySignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsDisclosed'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDisclosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      signalCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalDescription'
+       *   display name: 'SignalType'
        */
-      signalDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      signalType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdValue'
+       *   display name: 'SignalValue'
        */
-      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
+      signalValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

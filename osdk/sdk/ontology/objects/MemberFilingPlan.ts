@@ -17,37 +17,38 @@ import type {
 
 export namespace MemberFilingPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentsObtainedCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdatedAt'
+    | 'initiatedAt'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
     | 'planStatus'
-    | 'stepsCompletedCount'
-    | 'targetJurisdictionCode'
-    | 'targetProcedureCode'
+    | 'progressPercent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetProcedures: FilingProcedure.ObjectSet;
+    readonly procedures: FilingProcedure.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentsObtainedCount'
+     *   display name: 'CreatedAt'
      */
-    readonly documentsObtainedCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +76,21 @@ export namespace MemberFilingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdatedAt'
+     *   display name: 'InitiatedAt'
      */
-    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    readonly initiatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +100,15 @@ export namespace MemberFilingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'StepsCompletedCount'
+     *   display name: 'ProgressPercent'
      */
-    readonly stepsCompletedCount: $PropType['integer'] | undefined;
+    readonly progressPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetJurisdictionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetJurisdictionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetProcedureCode'
-     */
-    readonly targetProcedureCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface MemberFilingPlan extends $ObjectTypeDefinition {
     strictProps: MemberFilingPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MemberFilingPlan';
-    description: "A member's self-assembled filing plan for a specific jurisdiction and procedure, tracking progress through required steps and documents.";
+    description: "A member's personal plan for self-filing a debt-relief petition, tracking progress through pre-filing steps.";
     displayName: 'Member Filing Plan';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface MemberFilingPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetProcedures: $ObjectMetadata.Link<FilingProcedure, true>;
+      procedures: $ObjectMetadata.Link<FilingProcedure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +175,15 @@ export interface MemberFilingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentsObtainedCount'
+       *   display name: 'CreatedAt'
        */
-      documentsObtainedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +211,21 @@ export interface MemberFilingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdatedAt'
+       *   display name: 'InitiatedAt'
        */
-      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +235,15 @@ export interface MemberFilingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StepsCompletedCount'
+       *   display name: 'ProgressPercent'
        */
-      stepsCompletedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      progressPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetJurisdictionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetJurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetProcedureCode'
-       */
-      targetProcedureCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

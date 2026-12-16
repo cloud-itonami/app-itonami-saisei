@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,17 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'string';
     };
+    filingFeeAmount: {
+      displayName: 'FilingFeeAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    insolvencyFramework: {
-      displayName: 'InsolvencyFramework';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     jurisdictionCode: {
       displayName: 'JurisdictionCode';
@@ -71,11 +71,23 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace registerJurisdiction {
   };
 
   /**
-   * Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.
+   * Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dischargeTimelineMonths?: ActionParam.PrimitiveType<'integer'> | null;
@@ -105,17 +119,19 @@ export namespace registerJurisdiction {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly filingFeeAmount: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly insolvencyFramework: ActionParam.PrimitiveType<'string'>;
-
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
     readonly jurisdictionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerJurisdiction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.
+     * Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerJurisdiction.Params,
@@ -140,30 +156,32 @@ export namespace registerJurisdiction {
 }
 
 /**
- * Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.
+ * Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} [dischargeTimelineMonths]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} filingFeeAmount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} insolvencyFramework
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionName
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerJurisdiction extends ActionDefinition<registerJurisdiction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerJurisdiction';
-    description: 'Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.';
+    description: 'Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.';
     displayName: 'Register Jurisdiction';
     modifiedEntities: {
       Jurisdiction: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-saisei under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objJurisdiction = defineObject({
   apiName: "Jurisdiction",
   displayName: "Jurisdiction",
   pluralDisplayName: "Jurisdictions",
-  description: "A legal jurisdiction (Japan, US, UK, Germany) with its own insolvency framework, filing rules, and discharge timelines.",
+  description: "A legal jurisdiction (Japan, US, UK, Germany) with its own insolvency filing rules, fees, and discharge timelines.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,39 +136,16 @@ export const objJurisdiction = defineObject({
     entityId: str(),
     jurisdictionCode: str(),
     jurisdictionName: str(),
-    insolvencyFramework: str(),
-    dischargeTimelineMonths: int(),
-    isActive: bool(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFilingProcedure = defineObject({
-  apiName: "FilingProcedure",
-  displayName: "Filing Procedure",
-  pluralDisplayName: "Filing Procedures",
-  description: "A specific insolvency filing procedure within a jurisdiction, such as personal bankruptcy, personal rehabilitation, or consumer insolvency.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    procedureCode: str(),
-    procedureName: str(),
-    procedureDescription: str(),
     filingFeeAmount: dbl(),
-    estimatedDurationDays: int(),
-    requiresPreFilingStep: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dischargeTimelineMonths: int(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,22 +155,48 @@ export const objEligibilitySignal = defineObject({
   apiName: "EligibilitySignal",
   displayName: "Eligibility Signal",
   pluralDisplayName: "Eligibility Signals",
-  description: "A disclosed eligibility signal indicating whether a member may be eligible for a specific filing procedure — never a determination of eligibility.",
+  description: "A disclosed eligibility signal indicating whether a member may be subject to a particular insolvency procedure — never a determination.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    signalCode: str(),
-    signalDescription: str(),
-    signalCategory: str(),
-    thresholdValue: dbl(),
-    isBlocking: bool(),
-    disclosureLevel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    signalType: str(),
+    signalValue: str(),
+    isDisclosed: bool(),
+    disclosedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFilingProcedure = defineObject({
+  apiName: "FilingProcedure",
+  displayName: "Filing Procedure",
+  pluralDisplayName: "Filing Procedures",
+  description: "A formal insolvency filing procedure (e.g., bankruptcy, personal rehabilitation) defined within a jurisdiction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    procedureCode: str(),
+    procedureName: str(),
+    procedureDescription: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,7 +206,7 @@ export const objRequiredDocument = defineObject({
   apiName: "RequiredDocument",
   displayName: "Required Document",
   pluralDisplayName: "Required Documents",
-  description: "A document required for a filing procedure, including its format, language, and whether it is a pre-filing prerequisite.",
+  description: "A document required as part of a filing procedure, cataloged per jurisdiction.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -168,38 +215,15 @@ export const objRequiredDocument = defineObject({
     documentCode: str(),
     documentName: str(),
     documentDescription: str(),
-    requiredFormat: str(),
-    isPreFilingRequired: bool(),
-    languageCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPreFilingStep = defineObject({
-  apiName: "PreFilingStep",
-  displayName: "Pre-Filing Step",
-  pluralDisplayName: "Pre-Filing Steps",
-  description: "A mandatory pre-filing step that must be completed before a filing procedure can be initiated, such as an außergerichtlicher Einigungsversuch.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    stepCode: str(),
-    stepName: str(),
-    stepDescription: str(),
-    estimatedDurationDays: int(),
-    isBlocking: bool(),
-    legalBasisReference: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isMandatory: bool(),
+    catalogedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,29 +233,57 @@ export const objMemberFilingPlan = defineObject({
   apiName: "MemberFilingPlan",
   displayName: "Member Filing Plan",
   pluralDisplayName: "Member Filing Plans",
-  description: "A member's self-assembled filing plan for a specific jurisdiction and procedure, tracking progress through required steps and documents.",
+  description: "A member's personal plan for self-filing a debt-relief petition, tracking progress through pre-filing steps.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     planStatus: str(),
-    targetProcedureCode: str(),
-    targetJurisdictionCode: str(),
-    stepsCompletedCount: int(),
-    documentsObtainedCount: int(),
-    lastUpdatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    progressPercent: dbl(),
+    initiatedAt: ts(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkJurisdictionProcedures = defineLink({
-  apiName: "jurisdictionProcedures",
+export const objPreFilingStep = defineObject({
+  apiName: "PreFilingStep",
+  displayName: "Pre-Filing Step",
+  pluralDisplayName: "Pre-Filing Steps",
+  description: "A mandatory pre-filing step that a member must complete before submitting a filing procedure.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stepCode: str(),
+    stepName: str(),
+    stepDescription: str(),
+    isCompleted: bool(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkJurisdictionHasProcedure = defineLink({
+  apiName: "jurisdictionHasProcedure",
   one: {
     object: objJurisdiction,
     metadata: {
@@ -244,40 +296,17 @@ export const linkJurisdictionProcedures = defineLink({
   toMany: {
     object: objFilingProcedure,
     metadata: {
-      apiName: "jurisdiction",
-      displayName: "jurisdiction",
-      pluralDisplayName: "jurisdiction",
+      apiName: "jurisdictions",
+      displayName: "jurisdictions",
+      pluralDisplayName: "jurisdictions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcedureEligibilitySignals = defineLink({
-  apiName: "procedureEligibilitySignals",
-  one: {
-    object: objFilingProcedure,
-    metadata: {
-      apiName: "eligibilitySignals",
-      displayName: "eligibilitySignals",
-      pluralDisplayName: "eligibilitySignals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEligibilitySignal,
-    metadata: {
-      apiName: "procedure",
-      displayName: "procedure",
-      pluralDisplayName: "procedure",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProcedureRequiredDocuments = defineLink({
-  apiName: "procedureRequiredDocuments",
+export const linkProcedureRequiresDocument = defineLink({
+  apiName: "procedureRequiresDocument",
   one: {
     object: objFilingProcedure,
     metadata: {
@@ -290,17 +319,40 @@ export const linkProcedureRequiredDocuments = defineLink({
   toMany: {
     object: objRequiredDocument,
     metadata: {
-      apiName: "procedure",
-      displayName: "procedure",
-      pluralDisplayName: "procedure",
+      apiName: "procedures",
+      displayName: "procedures",
+      pluralDisplayName: "procedures",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcedurePreFilingSteps = defineLink({
-  apiName: "procedurePreFilingSteps",
+export const linkMemberPlanUsesProcedure = defineLink({
+  apiName: "memberPlanUsesProcedure",
+  one: {
+    object: objMemberFilingPlan,
+    metadata: {
+      apiName: "procedures",
+      displayName: "procedures",
+      pluralDisplayName: "procedures",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFilingProcedure,
+    metadata: {
+      apiName: "memberPlans",
+      displayName: "memberPlans",
+      pluralDisplayName: "memberPlans",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProcedureHasPreFilingStep = defineLink({
+  apiName: "procedureHasPreFilingStep",
   one: {
     object: objFilingProcedure,
     metadata: {
@@ -313,49 +365,95 @@ export const linkProcedurePreFilingSteps = defineLink({
   toMany: {
     object: objPreFilingStep,
     metadata: {
-      apiName: "procedure",
-      displayName: "procedure",
-      pluralDisplayName: "procedure",
+      apiName: "procedures",
+      displayName: "procedures",
+      pluralDisplayName: "procedures",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberPlanTargetsProcedure = defineLink({
-  apiName: "memberPlanTargetsProcedure",
+export const linkJurisdictionEligibilitySignal = defineLink({
+  apiName: "jurisdictionEligibilitySignal",
   one: {
-    object: objMemberFilingPlan,
+    object: objJurisdiction,
     metadata: {
-      apiName: "targetProcedures",
-      displayName: "targetProcedures",
-      pluralDisplayName: "targetProcedures",
+      apiName: "eligibilitySignals",
+      displayName: "eligibilitySignals",
+      pluralDisplayName: "eligibilitySignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFilingProcedure,
+    object: objEligibilitySignal,
     metadata: {
-      apiName: "filingPlans",
-      displayName: "filingPlans",
-      pluralDisplayName: "filingPlans",
+      apiName: "jurisdictions",
+      displayName: "jurisdictions",
+      pluralDisplayName: "jurisdictions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "saiseiDebtReliefRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "saiseiDebtReliefRegistryGovernedRecords",
+      displayName: "saiseiDebtReliefRegistryGovernedRecords",
+      pluralDisplayName: "saiseiDebtReliefRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJurisdiction,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "saiseiDebtReliefRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "saiseiDebtReliefRegistryDomainItems",
+      displayName: "saiseiDebtReliefRegistryDomainItems",
+      pluralDisplayName: "saiseiDebtReliefRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJurisdiction,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterJurisdiction = defineCreateObjectAction({
   objectType: objJurisdiction,
   apiName: "register-jurisdiction",
   displayName: "Register Jurisdiction",
-  description: "Register a new jurisdiction into the debt-relief filing registry with its insolvency framework and discharge timeline parameters.",
+  description: "Registers a new legal jurisdiction into the filing registry with its fees, discharge timelines, and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jurisdictionCode: reqStr(),
     jurisdictionName: reqStr(),
-    insolvencyFramework: reqStr(),
+    filingFeeAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,7 +466,7 @@ export const actionDefineFilingProcedure = defineCreateObjectAction({
   objectType: objFilingProcedure,
   apiName: "define-filing-procedure",
   displayName: "Define Filing Procedure",
-  description: "Create or update a filing procedure record within a jurisdiction, including fees, duration, and pre-filing requirements.",
+  description: "Defines a new formal insolvency filing procedure within a jurisdiction, including execution mode and scope.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -383,30 +481,11 @@ export const actionDefineFilingProcedure = defineCreateObjectAction({
   },
 });
 
-export const actionDiscloseEligibilitySignal = defineCreateObjectAction({
-  objectType: objEligibilitySignal,
-  apiName: "disclose-eligibility-signal",
-  displayName: "Disclose Eligibility Signal",
-  description: "Record a disclosed eligibility signal for a procedure — a non-adjudicating informational signal, never a determination.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    signalCode: reqStr(),
-    signalDescription: reqStr(),
-    signalCategory: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
 export const actionCatalogRequiredDocument = defineCreateObjectAction({
   objectType: objRequiredDocument,
   apiName: "catalog-required-document",
   displayName: "Catalog Required Document",
-  description: "Add or update a required document entry for a filing procedure, specifying format, language, and pre-filing necessity.",
+  description: "Catalogs a mandatory or optional document required for a filing procedure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -425,13 +504,13 @@ export const actionInitiateMemberFilingPlan = defineCreateObjectAction({
   objectType: objMemberFilingPlan,
   apiName: "initiate-member-filing-plan",
   displayName: "Initiate Member Filing Plan",
-  description: "Create a new self-assembled filing plan for a member targeting a specific jurisdiction and procedure.",
+  description: "Initiates a member's personal self-filing plan for a debt-relief petition, linking to the chosen procedure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     planStatus: reqStr(),
-    targetProcedureCode: reqStr(),
-    targetJurisdictionCode: reqStr(),
+    progressPercent: reqDbl(),
+    initiatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -444,13 +523,32 @@ export const actionUpdateFilingPlanProgress = defineCreateObjectAction({
   objectType: objMemberFilingPlan,
   apiName: "update-filing-plan-progress",
   displayName: "Update Filing Plan Progress",
-  description: "Update the progress counters and status of an existing member filing plan as steps and documents are completed.",
+  description: "Updates the progress percentage and status of a member's filing plan as they complete pre-filing steps.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     planStatus: reqStr(),
-    targetProcedureCode: reqStr(),
-    targetJurisdictionCode: reqStr(),
+    progressPercent: reqDbl(),
+    initiatedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDiscloseEligibilitySignal = defineCreateObjectAction({
+  objectType: objEligibilitySignal,
+  apiName: "disclose-eligibility-signal",
+  displayName: "Disclose Eligibility Signal",
+  description: "Discloses an eligibility signal to a member without making a determination of eligibility.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    signalType: reqStr(),
+    signalValue: reqStr(),
+    isDisclosed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,6 +17,8 @@ import type {
 
 export namespace RequiredDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogedAt'
     | 'createdAt'
     | 'documentCode'
     | 'documentDescription'
@@ -25,17 +27,29 @@ export namespace RequiredDocument {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPreFilingRequired'
-    | 'languageCode'
-    | 'requiredFormat'
+    | 'isMandatory'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procedure: $SingleLinkAccessor<FilingProcedure>;
+    readonly procedures: $SingleLinkAccessor<FilingProcedure>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogedAt'
+     */
+    readonly catalogedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +101,21 @@ export namespace RequiredDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsPreFilingRequired'
+     *   display name: 'IsMandatory'
      */
-    readonly isPreFilingRequired: $PropType['boolean'] | undefined;
+    readonly isMandatory: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanguageCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly languageCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredFormat'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiredFormat: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface RequiredDocument extends $ObjectTypeDefinition {
     strictProps: RequiredDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RequiredDocument';
-    description: 'A document required for a filing procedure, including its format, language, and whether it is a pre-filing prerequisite.';
+    description: 'A document required as part of a filing procedure, cataloged per jurisdiction.';
     displayName: 'Required Document';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface RequiredDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procedure: $ObjectMetadata.Link<FilingProcedure, false>;
+      procedures: $ObjectMetadata.Link<FilingProcedure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogedAt'
+       */
+      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +242,21 @@ export interface RequiredDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPreFilingRequired'
+       *   display name: 'IsMandatory'
        */
-      isPreFilingRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanguageCode'
+       *   display name: 'OntologyVerificationState'
        */
-      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredFormat'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiredFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
